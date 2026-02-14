@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Valentine ❤️</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", sans-serif;
+        background: linear-gradient(180deg, #ff758c, #ff9a9e, #fad0c4);
+        overflow: hidden;
+        color: white;
+      }
+
+      /* SWIPE CONTAINER */
+      .swipe-container {
+        display: flex;
+        width: 300vw;
+        height: 100vh;
+        transition: transform 0.6s ease;
+      }
+
+      /* PAGE */
+      .page {
+        width: 100vw;
+        height: 100vh;
+        padding: 40px 20px;
+        text-align: center;
+      }
+
+      /* LOVE BESAR */
+      .big-heart {
+        position: relative;
+        width: 220px;
+        height: 220px;
+        background: #ff1e56;
+        margin: 100px auto 40px;
+        transform: rotate(-45deg);
+        animation: heartbeat 1.3s infinite;
+      }
+
+      .big-heart::before,
+      .big-heart::after {
+        content: "";
+        position: absolute;
+        width: 220px;
+        height: 220px;
+        background: #ff1e56;
+        border-radius: 50%;
+      }
+
+      .big-heart::before {
+        top: -110px;
+        left: 0;
+      }
+      .big-heart::after {
+        top: 0;
+        left: 110px;
+      }
+
+      .heart-text {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        transform: rotate(45deg);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 24px;
+        font-weight: bold;
+      }
+
+      /* DENYUT */
+      @keyframes heartbeat {
+        0% {
+          transform: rotate(-45deg) scale(1);
+        }
+        15% {
+          transform: rotate(-45deg) scale(1.1);
+        }
+        30% {
+          transform: rotate(-45deg) scale(1);
+        }
+        45% {
+          transform: rotate(-45deg) scale(1.15);
+        }
+        100% {
+          transform: rotate(-45deg) scale(1);
+        }
+      }
+
+      /* GALERI */
+      .gallery {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 20px;
+      }
+      .gallery img {
+        width: 160px;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 20px;
+        border: 4px solid white;
+      }
+
+      /* PESAN */
+      .message {
+        max-width: 600px;
+        margin: 80px auto;
+        font-size: 18px;
+        line-height: 1.6;
+      }
+
+      /* LOVE TERBANG */
+      .floating-heart {
+        position: fixed;
+        bottom: -10px;
+        animation: fly 6s linear infinite;
+        pointer-events: none;
+      }
+
+      @keyframes fly {
+        0% {
+          transform: translateY(0) scale(1);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-110vh) scale(1.5);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="swipe-container" id="container">
+      <!-- PAGE 1 -->
+      <div class="page">
+        <div class="big-heart">
+          <div class="heart-text">Happy<br />Valentine ❤️</div>
+        </div>
+        <p>Swipe ke kiri 💕</p>
+      </div>
+
+      <!-- PAGE 2 -->
+      <div class="page">
+        <h1>Memori Kita 💖</h1>
+        <p>Setiap momen bersamamu selalu berarti</p>
+        <div class="gallery">
+          <img src="2.jpeg" />
+          <img src="1.jpeg" />
+          <img src="3.jpeg" />
+        </div>
+      </div>
+
+      <!-- PAGE 3 -->
+      <div class="page">
+        <h1>Pesan Untukmu 💌</h1>
+        <p class="message">
+          Kamu adalah hal terbaik yang pernah hadir dalam hidupku. Terima kasih
+          sudah menjadi rumah, tawa, dan bahagiaku ❤️
+        </p>
+      </div>
+    </div>
+
+    <!-- MUSIK -->
+    <audio id="music" loop>
+      <source src="18.mpeg" type="audio/mpeg" />
+    </audio>
+
+    <script>
+      let currentPage = 0;
+      const container = document.getElementById("container");
+      const music = document.getElementById("music");
+
+      function updatePage() {
+        container.style.transform = `translateX(-${currentPage * 100}vw)`;
+        music.play();
+      }
+
+      /* SWIPE */
+      let startX = 0;
+
+      document.addEventListener("touchstart", (e) => {
+        startX = e.touches[0].clientX;
+      });
+
+      document.addEventListener("touchend", (e) => {
+        let endX = e.changedTouches[0].clientX;
+        handleSwipe(endX - startX);
+      });
+
+      document.addEventListener("mousedown", (e) => {
+        startX = e.clientX;
+      });
+
+      document.addEventListener("mouseup", (e) => {
+        handleSwipe(e.clientX - startX);
+      });
+
+      function handleSwipe(diff) {
+        if (diff < -50 && currentPage < 2) currentPage++;
+        if (diff > 50 && currentPage > 0) currentPage--;
+        updatePage();
+      }
+
+      /* LOVE TERBANG */
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "floating-heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.fontSize = Math.random() * 20 + 15 + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+      }
+      setInterval(createHeart, 300);
+    </script>
+  </body>
+</html>
